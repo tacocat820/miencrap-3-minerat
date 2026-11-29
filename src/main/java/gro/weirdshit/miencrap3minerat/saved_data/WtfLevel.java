@@ -142,7 +142,7 @@ public class WtfLevel extends SavedData {
                     continue;
                 
                 PlayerEventStack.push(player, "miencrap4minerat");
-                PlayerStartTransition.run(player, META_DIMENSION, new Vec3(-1013, -59, -1055), "white_fade", 40);
+                PlayerStartTransition.run(player, META_DIMENSION, new Vec3(-1013, 41, -1055), "white_fade", 40);
 
             }
 

@@ -11,6 +11,15 @@
         "element_type": "minecraft:single_pool_element",
         "processors": "minecraft:empty"
       }
+    },
+    {
+      "weight": 50,
+      "element": {
+        "location": "miencrap3minerat:m4m/lvl1/p2",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element",
+        "processors": "minecraft:empty"
+      }
     }
 
   ]
