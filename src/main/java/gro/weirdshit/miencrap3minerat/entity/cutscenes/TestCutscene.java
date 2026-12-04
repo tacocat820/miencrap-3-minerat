@@ -1,12 +1,10 @@
 package gro.weirdshit.miencrap3minerat.entity.cutscenes;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import gro.weirdshit.miencrap3minerat.entity.AbstractCutsceneMarker;
-import gro.weirdshit.miencrap3minerat.entity.Brothers;
 import gro.weirdshit.miencrap3minerat.entity.ModEntityTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -24,6 +22,7 @@ public class TestCutscene extends AbstractCutsceneMarker<TestCutscene> {
         public void run(AbstractCutsceneMarker<TestCutscene> cutsceneMarker, long time) {
             MIENCRAP3MINERAT.LOGGER.info("DIES");
             
+            cutsceneMarker.dis().explode();
             cutsceneMarker.discard();
         }
 
@@ -61,5 +60,9 @@ public class TestCutscene extends AbstractCutsceneMarker<TestCutscene> {
     );
     public List<AbstractCutsceneEvent<AbstractCutsceneMarker<TestCutscene>>> getScript() {
         return script;
+    }
+
+    public TestCutscene dis() {
+        return this;
     }
 }

@@ -2,7 +2,6 @@ package gro.weirdshit.miencrap3minerat.entity;
 
 import java.util.List;
 
-import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import gro.weirdshit.miencrap3minerat.entity.cutscenes.AbstractCutsceneEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -55,5 +54,7 @@ public abstract class AbstractCutsceneMarker<THIS extends AbstractCutsceneMarker
 		super.readAdditionalSaveData(input);
 		this.born = input.getLongOr("born", 0);
 	}
+
+    public abstract THIS dis();
 
 }
