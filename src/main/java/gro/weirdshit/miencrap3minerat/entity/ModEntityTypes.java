@@ -1,6 +1,7 @@
 package gro.weirdshit.miencrap3minerat.entity;
 
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
+import gro.weirdshit.miencrap3minerat.entity.cutscenes.TestCutscene;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -271,6 +272,11 @@ public class ModEntityTypes {
 	public static final EntityType<WolfberryTree> WOLFBERRY_TREE = register(
 			"wolfberry_tree",
 			EntityType.Builder.<WolfberryTree>of(WolfberryTree::new, MobCategory.MISC).noLootTable().sized(1.3F, 3.0F));
+
+	public static final EntityType<TestCutscene> TEST_CUTSCENE = register(
+			"test_cutscene",
+			EntityType.Builder.<TestCutscene>of(TestCutscene::new, MobCategory.MISC).noLootTable().sized(0.0F, 0.0F)
+					.clientTrackingRange(0));
 
 	// .noLootTable().sized(0.0F, 0.0F).clientTrackingRange(0)
 

@@ -458,7 +458,8 @@ public class ModBlocks {
 	public static RegisteredBlock MMMM_CONCRETE_FLOOR = new GenericBlock("mmmm_concrete_floor", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
 	public static RegisteredBlock MMMM_BLOOD_CLAUDE = new GenericBlock("mmmm_blood_claude", SpecificBloodClaudeBlock::new, SoundType.STONE, 1.0f,1.0f).reg();
 	public static RegisteredBlock MMMM_CHECKPOINT = new GenericBlock("mmmm_checkpoint", SpecificCheckpointBlock::new, SoundType.STONE, 1.0f,1.0f).reg();
-
+	public static RegisteredBlock MMMM_NEXTLEVEL = new GenericBlock("mmmm_nextlevel", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
+	
 	// VANILLA MINIBLOCKS //
 	//public static RegisteredBlock aboba228666 = new GenericBlock("aboba228666", PrismarineLampBlock::new, SoundType.STONE, 1.0f,1.0f).reg();
 

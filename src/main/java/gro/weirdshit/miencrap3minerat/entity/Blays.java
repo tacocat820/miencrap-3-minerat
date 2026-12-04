@@ -1,6 +1,5 @@
 package gro.weirdshit.miencrap3minerat.entity;
 
-import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
