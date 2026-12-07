@@ -30,7 +30,9 @@ import gro.weirdshit.miencrap3minerat.client.skyboxes.HeavenSkybox;
 import gro.weirdshit.miencrap3minerat.client.skyboxes.Pipelines;
 import gro.weirdshit.miencrap3minerat.client.skyboxes.PostNetherOverworldSkybox;
 import gro.weirdshit.miencrap3minerat.client.skyboxes.Skybox;
+import gro.weirdshit.miencrap3minerat.client.skyboxes.meta.M4mSkybox;
 import gro.weirdshit.miencrap3minerat.client.special.ClientWtf;
+import gro.weirdshit.miencrap3minerat.etc.SynchedEventIDMixinInterface;
 import gro.weirdshit.miencrap3minerat.client.skyboxes.OperaSkybox;
 import gro.weirdshit.miencrap3minerat.client.skyboxes.OrangeSkybox;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
@@ -39,6 +41,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MappableRingBuffer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.phys.Vec3;
 
@@ -56,11 +59,26 @@ public class Skyboxes {
 	private static final Skybox ORANGE_SKYBOX = new OrangeSkybox();
 	private static final Skybox POST_NETHER_OVERWORLD_SKYBOX = new PostNetherOverworldSkybox();
 	
+	private static final Skybox META_M4M_SKYBOX = new M4mSkybox();
+
 	public static final Identifier META_DIMENSION = Identifier.fromNamespaceAndPath(MIENCRAP3MINERAT.MOD_ID, "meta");
 	public static final Identifier OPERA_DIMENSION = Identifier.fromNamespaceAndPath(MIENCRAP3MINERAT.MOD_ID, "opera"); 
 	public static final Identifier CONVO_DIMENSION = Identifier.fromNamespaceAndPath(MIENCRAP3MINERAT.MOD_ID, "convo"); 
 	public static final Identifier ORANGE_DIMENSION = Identifier.fromNamespaceAndPath(MIENCRAP3MINERAT.MOD_ID, "orange"); 
 	public static final Identifier HEAVEN_DIMENSION = Identifier.fromNamespaceAndPath(MIENCRAP3MINERAT.MOD_ID, "heaven"); 
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Skybox> T getCurrentMetaSkybox() {
+		Player p = (Player)Minecraft.getInstance().player;
+		SynchedEventIDMixinInterface seidmi = (SynchedEventIDMixinInterface)(Object)p;;
+		
+		
+		switch (seidmi.getCurrentEventID()) {
+			case "miencrap4minerat": return (T)META_M4M_SKYBOX;
+			case "backrooms": return (T)POST_NETHER_OVERWORLD_SKYBOX;
+			default: return (T)META_SKYBOX;
+		}
+	}
 
     @SuppressWarnings("unchecked")
     private static <T extends Skybox> T getCurrentSkybox() {
@@ -76,7 +94,7 @@ public class Skyboxes {
 		} else if (dimension.equals(BuiltinDimensionTypes.END.identifier())) {
 			return (T)END_SKYBOX;
 		} else if (dimension.equals(META_DIMENSION)) {
-			return (T)META_SKYBOX;
+			return getCurrentMetaSkybox();
 		} else if (dimension.equals(OPERA_DIMENSION)) {
 			return (T)OPERA_SKYBOX;
 		} else if (dimension.equals(CONVO_DIMENSION)) {
@@ -109,6 +127,8 @@ public class Skyboxes {
     public static void renderAndDrawSkybox(LevelRenderContext context) {
         renderSkybox(context);
         drawFilledThroughWalls(Minecraft.getInstance(), Pipelines.SKYBOX_DEFAULT_PIPELINE);
+
+		getCurrentSkybox().additionalDrawing(context);
     }
 
     public static void renderSkybox(LevelRenderContext context) {
