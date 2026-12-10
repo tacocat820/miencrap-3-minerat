@@ -1,7 +1,6 @@
 package gro.weirdshit.miencrap3minerat.net.classes;
 
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;

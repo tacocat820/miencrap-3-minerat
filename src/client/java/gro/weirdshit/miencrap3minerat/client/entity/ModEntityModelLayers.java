@@ -53,7 +53,6 @@ import gro.weirdshit.miencrap3minerat.client.entity.classes.SteveJobsRenderer;
 import gro.weirdshit.miencrap3minerat.client.entity.classes.TetoRenderer;
 import gro.weirdshit.miencrap3minerat.client.entity.classes.WaterDeerRenderer;
 import gro.weirdshit.miencrap3minerat.client.entity.classes.WolfberryTreeRenderer;
-import gro.weirdshit.miencrap3minerat.entity.Endershrek;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.Identifier;
 

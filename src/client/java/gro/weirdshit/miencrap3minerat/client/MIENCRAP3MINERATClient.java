@@ -6,9 +6,9 @@ import org.joml.Matrix3x2fStack;
 
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import gro.weirdshit.miencrap3minerat.ModParticles;
-import gro.weirdshit.miencrap3minerat.ModSounds;
 import gro.weirdshit.miencrap3minerat.menu.ModMenuType;
 import gro.weirdshit.miencrap3minerat.net.classes.CT2RecipesPayload;
+import gro.weirdshit.miencrap3minerat.net.classes.DolandAppearPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.FlashPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.PlayerHitTensionPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ReverseTransitionTeleportingPayload;
@@ -24,6 +24,7 @@ import gro.weirdshit.miencrap3minerat.client.mixin.MakeSetPostEffectPublicMixin;
 import gro.weirdshit.miencrap3minerat.client.screens.CTableScreen;
 import gro.weirdshit.miencrap3minerat.client.screens.WatercoolerScreen;
 import gro.weirdshit.miencrap3minerat.client.skyboxes.Pipelines;
+import gro.weirdshit.miencrap3minerat.client.skyboxes.meta.M4mSkybox;
 import gro.weirdshit.miencrap3minerat.client.special.BasketRenderer;
 import gro.weirdshit.miencrap3minerat.client.special.BlissPcRenderer;
 import gro.weirdshit.miencrap3minerat.client.special.ClientWtf;
@@ -43,7 +44,6 @@ import gro.weirdshit.miencrap3minerat.client.transitions.box_transitions.BoxTran
 import gro.weirdshit.miencrap3minerat.client.transitions.overlay_transitions.OverlayTransitions;
 import gro.weirdshit.miencrap3minerat.effects.ModEffects;
 import gro.weirdshit.miencrap3minerat.etc.SynchedEventIDMixinInterface;
-import gro.weirdshit.miencrap3minerat.etc.TransitionsMixinInterface;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -57,7 +57,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.CampfireSmokeParticle.CosyProvider;
 import gro.weirdshit.miencrap3minerat.block.ModBlockEntities;
 import gro.weirdshit.miencrap3minerat.block.ModBlocks;
@@ -69,19 +68,14 @@ import gro.weirdshit.miencrap3minerat.block.classes.TheConnectedXpGlassBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheLavaWaveBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheLiquidMatrix;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMatrixBlock;
-import gro.weirdshit.miencrap3minerat.block.classes.TheMicrowaveBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheWaveBlock;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.client.resources.sounds.Sound;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -373,6 +367,9 @@ public class MIENCRAP3MINERATClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(StartCreditsPayload.TYPE, (payload, context) -> {
 			if (Credits.current != null) return;
 			Credits.current = new HeavenCredits();
+		});
+		ClientPlayNetworking.registerGlobalReceiver(DolandAppearPayload.TYPE, (payload, context) -> {
+			M4mSkybox.progress = 1.0;
 		});
 
 		BlockEntityRenderers.register(ModBlockEntities.STATIC_ENTITY_TYPE, StaticBlockRenderer.Renderer::new);

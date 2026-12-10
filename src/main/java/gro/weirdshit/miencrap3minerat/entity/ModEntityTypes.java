@@ -1,6 +1,7 @@
 package gro.weirdshit.miencrap3minerat.entity;
 
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
+import gro.weirdshit.miencrap3minerat.entity.cutscenes.M4mIntroCutscene;
 import gro.weirdshit.miencrap3minerat.entity.cutscenes.TestCutscene;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -276,6 +277,11 @@ public class ModEntityTypes {
 	public static final EntityType<TestCutscene> TEST_CUTSCENE = register(
 			"test_cutscene",
 			EntityType.Builder.<TestCutscene>of(TestCutscene::new, MobCategory.MISC).noLootTable().sized(0.0F, 0.0F)
+					.clientTrackingRange(0));
+
+	public static final EntityType<M4mIntroCutscene> M4M_INTRO_CUTSCENE = register(
+			"mfm_intro_cutscene",
+			EntityType.Builder.<M4mIntroCutscene>of(M4mIntroCutscene::new, MobCategory.MISC).noLootTable().sized(0.0F, 0.0F)
 					.clientTrackingRange(0));
 
 	// .noLootTable().sized(0.0F, 0.0F).clientTrackingRange(0)
