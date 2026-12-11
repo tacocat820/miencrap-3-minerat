@@ -14,6 +14,7 @@ import gro.weirdshit.miencrap3minerat.net.classes.PlayerHitTensionPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ReverseTransitionTeleportingPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ScreenshakePayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ServerClientItemDesyncWhenTheItemIsAirWorkaroundPayload;
+import gro.weirdshit.miencrap3minerat.net.classes.ShowOnscreenMessagePayload;
 import gro.weirdshit.miencrap3minerat.net.classes.StartBoxTransitionPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.StartCreditsPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.StartTransitionPayload;
@@ -33,6 +34,7 @@ import gro.weirdshit.miencrap3minerat.client.special.Endings;
 import gro.weirdshit.miencrap3minerat.client.special.GeometryPcRenderer;
 import gro.weirdshit.miencrap3minerat.client.special.InverseForestTilt;
 import gro.weirdshit.miencrap3minerat.client.special.MicrowaveRenderer;
+import gro.weirdshit.miencrap3minerat.client.special.OnscreenMessage;
 import gro.weirdshit.miencrap3minerat.client.special.PlateRenderer;
 import gro.weirdshit.miencrap3minerat.client.special.StaticBlockRenderer;
 import gro.weirdshit.miencrap3minerat.client.special.TwoDimensionalMovement;
@@ -369,7 +371,10 @@ public class MIENCRAP3MINERATClient implements ClientModInitializer {
 			Credits.current = new HeavenCredits();
 		});
 		ClientPlayNetworking.registerGlobalReceiver(DolandAppearPayload.TYPE, (payload, context) -> {
-			M4mSkybox.progress = 1.0;
+			M4mSkybox.progress = payload.amount();
+		});
+		ClientPlayNetworking.registerGlobalReceiver(ShowOnscreenMessagePayload.TYPE, (payload, context) -> {
+			OnscreenMessage.set(payload.trans(), payload.r(), payload.g(), payload.b(), payload.x(), payload.y(), payload.duration());
 		});
 
 		BlockEntityRenderers.register(ModBlockEntities.STATIC_ENTITY_TYPE, StaticBlockRenderer.Renderer::new);

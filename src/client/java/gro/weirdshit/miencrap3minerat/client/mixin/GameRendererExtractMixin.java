@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import gro.weirdshit.miencrap3minerat.client.special.OnscreenMessage;
 import gro.weirdshit.miencrap3minerat.client.special.credits.Credits;
 import gro.weirdshit.miencrap3minerat.client.transitions.overlay_transitions.OverlayTransitions;
 import net.minecraft.client.DeltaTracker;
@@ -29,8 +30,6 @@ public class GameRendererExtractMixin {
 
         ProfilerFiller profiler = Profiler.get();
 
-        profiler.push("transition_overlay");
-
 
         // a person who thinks all the time 
     
@@ -40,12 +39,24 @@ public class GameRendererExtractMixin {
             0, 0);
         
         //int alpha = (int)(Mth.sin((double)(Util.getMillis() % 1000) / 1000 * 3.14) * 255);
-        //int alpha = 200;  
+        //int alpha = 200;
+        
+
+        profiler.push("onscreen_message");
+
+        OnscreenMessage.draw(graphics);
+        
+        profiler.pop();  
+        
+
+        profiler.push("transition_overlay");
 
         if (Minecraft.getInstance().screen instanceof LevelLoadingScreen)
             OverlayTransitions.drawLoading(graphics);
         else 
             OverlayTransitions.draw(graphics);
+
+        profiler.pop();
             
         /*RenderTarget mainRenderTarget = Minecraft.getInstance().getMainRenderTarget();
         GpuSampler sampler = RenderSystem.getSamplerCache().getSampler(AddressMode.REPEAT, AddressMode.REPEAT, FilterMode.NEAREST, FilterMode.LINEAR, false);
@@ -59,6 +70,7 @@ public class GameRendererExtractMixin {
         graphics.blit(textureView, sampler, 0, 0, 
             graphics.guiWidth(), drawHeight, 
             0.0f, 1.0f, 1.0f, 0.0f); */
+        profiler.push("credits");
 
         Credits.draw(graphics);
 

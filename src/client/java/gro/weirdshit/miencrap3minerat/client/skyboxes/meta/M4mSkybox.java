@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class M4mSkybox extends Skybox {
 
-    public static double progress;
+    public static int progress;
 
     RenderedBox trump = new RenderedBox(new RenderedBox.Texture("textures/etc/trump.png"));
 
@@ -32,8 +32,8 @@ public class M4mSkybox extends Skybox {
         float s = 3.0f;
         float zs = 1.0f;
 
-        if (progress > 0 && progress < 500) ++progress;
-        double b = blend(progress / 500.0);
+        if (progress != 0 && progress < 500) ++progress;
+        double b = blend(Math.abs((double)progress) / 500.0);
 
         s *= b;
         zs *= b;
