@@ -1,21 +1,16 @@
 package gro.weirdshit.miencrap3minerat.item.classes;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+
 import java.util.Optional;
 import java.util.Random;
 
-import org.joml.Math;
 
-import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import gro.weirdshit.miencrap3minerat.ModRegistry;
 import gro.weirdshit.miencrap3minerat.block.classes.MiniBlocksBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -24,9 +19,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.Vec3;
 
 public class ChiselItem extends Item {
@@ -37,13 +30,15 @@ public class ChiselItem extends Item {
     @Override
     public InteractionResult useOn(final UseOnContext context) {
 
-        BlockPos pos = context.getClickedPos();
         Level level = context.getLevel();
+
+        BlockPos pos = context.getClickedPos();
+        BlockState bstate = level.getBlockState(pos);
+        Block clickedBlock = bstate.getBlock();
+
         // Level level = context.;
         Vec3 clickloc = context.getClickLocation();
 
-        BlockState bstate = level.getBlockState(pos);
-        Block clickedBlock = bstate.getBlock();
 
         if (!(clickedBlock instanceof MiniBlocksBlock)) {
 

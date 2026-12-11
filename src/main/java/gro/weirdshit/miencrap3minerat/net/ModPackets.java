@@ -5,6 +5,7 @@ import gro.weirdshit.miencrap3minerat.menu.classes.WatercoolerMenu;
 import gro.weirdshit.miencrap3minerat.net.classes.CT2RecipesPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.DolandAppearPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.FlashPayload;
+import gro.weirdshit.miencrap3minerat.net.classes.HammerDrillPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.PlayerHitTensionPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ReverseTransitionTeleportingPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ScreenshakePayload;
@@ -27,6 +28,7 @@ public class ModPackets {
     public static CustomPacketPayload.TypeAndCodec<?, ?> FLASH_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(FlashPayload.TYPE, FlashPayload.CODEC);
     public static CustomPacketPayload.TypeAndCodec<?, ?> WTF_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(WtfPayload.TYPE, WtfPayload.CODEC);
     public static CustomPacketPayload.TypeAndCodec<?, ?> SCREENSHAKE_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(ScreenshakePayload.TYPE, ScreenshakePayload.CODEC);
+    public static CustomPacketPayload.TypeAndCodec<?, ?> HAMMERDRILL_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(HammerDrillPayload.TYPE, HammerDrillPayload.CODEC);
     public static CustomPacketPayload.TypeAndCodec<?, ?> PLAYER_HIT_TENSION_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(PlayerHitTensionPayload.TYPE, PlayerHitTensionPayload.CODEC);
     public static CustomPacketPayload.TypeAndCodec<?, ?> TTS_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(TtsPayload.TYPE, TtsPayload.CODEC);
     public static CustomPacketPayload.TypeAndCodec<?, ?> BOX_TRANSITION_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(StartBoxTransitionPayload.TYPE, StartBoxTransitionPayload.CODEC);

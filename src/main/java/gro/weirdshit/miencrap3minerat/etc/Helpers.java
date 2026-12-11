@@ -1,5 +1,7 @@
 package gro.weirdshit.miencrap3minerat.etc;
 
+import java.util.Random;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -13,4 +15,15 @@ public class Helpers {
 
         return item;
     }
+
+    public static double getParticlePosA() {
+        Random rand = new Random();
+        return (rand.nextDouble()-0.5) / 6 ;
+    }
+
+    public static double getParticlePosB() {
+        Random rand = new Random();
+        return (rand.nextDouble()-0.5);
+    }
+
 }

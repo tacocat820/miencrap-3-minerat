@@ -29,6 +29,8 @@
 	{"category": "player","sounds": [{"name": "miencrap3minerat:metal_pipe","stream": false}]},
     "tadaaa":
 	{"category": "player","sounds": [{"name": "miencrap3minerat:tadaaa","stream": false}]},
+    "drill":
+	{"category": "player","sounds": [{"name": "miencrap3minerat:drill","stream": false}]},
     "fith":
 	{"category": "player","sounds": [{"name": "miencrap3minerat:fire_in_the_hole","stream": false}]},
     "siren":

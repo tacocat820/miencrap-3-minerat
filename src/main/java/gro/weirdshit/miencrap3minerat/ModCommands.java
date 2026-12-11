@@ -156,6 +156,7 @@ public class ModCommands {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("eventIdPush")
+                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                     .then(Commands.argument("val", StringArgumentType.string())
                             .executes(ctx -> {
                                       
@@ -198,6 +199,7 @@ public class ModCommands {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("setwtf")
+                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                     .then(Commands.argument("val", IntegerArgumentType.integer())
                             .executes(ctx -> {
                                         
@@ -250,6 +252,7 @@ public class ModCommands {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("hungary")
+                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                     .then(Commands.argument("val", IntegerArgumentType.integer())
                             .executes(ctx -> {
                                         
