@@ -6,10 +6,12 @@ import org.joml.Matrix3x2fStack;
 
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import gro.weirdshit.miencrap3minerat.ModParticles;
+import gro.weirdshit.miencrap3minerat.ModSounds;
 import gro.weirdshit.miencrap3minerat.menu.ModMenuType;
 import gro.weirdshit.miencrap3minerat.net.classes.CT2RecipesPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.DolandAppearPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.FlashPayload;
+import gro.weirdshit.miencrap3minerat.net.classes.HammerDrillPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.PlayerHitTensionPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ReverseTransitionTeleportingPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ScreenshakePayload;
@@ -45,6 +47,7 @@ import gro.weirdshit.miencrap3minerat.client.transitions.box_transitions.BoxTran
 import gro.weirdshit.miencrap3minerat.client.transitions.box_transitions.BoxTransitions;
 import gro.weirdshit.miencrap3minerat.client.transitions.overlay_transitions.OverlayTransitions;
 import gro.weirdshit.miencrap3minerat.effects.ModEffects;
+import gro.weirdshit.miencrap3minerat.etc.Helpers;
 import gro.weirdshit.miencrap3minerat.etc.SynchedEventIDMixinInterface;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -76,15 +79,23 @@ import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 public class MIENCRAP3MINERATClient implements ClientModInitializer {
 
@@ -338,6 +349,23 @@ public class MIENCRAP3MINERATClient implements ClientModInitializer {
 			flashTime = 5;
 		});
 		ClientPlayNetworking.registerGlobalReceiver(ScreenshakePayload.TYPE, (payload, context) -> {
+			Screenshake.add(payload.power());
+		});
+		ClientPlayNetworking.registerGlobalReceiver(HammerDrillPayload.TYPE, (payload, context) -> {
+			Level level = context.player().level();
+
+			if (payload.pos() != null) {
+				Vec3 clickloc = payload.clickloc();
+				BlockState bstate = level.getBlockState(payload.pos());
+				BlockParticleOption breakParticle = new BlockParticleOption(ParticleTypes.BLOCK, bstate);
+
+				for (int i = 0; i < 40; i++) {
+					level.addParticle(breakParticle, clickloc.x-0.25+Helpers.getParticlePosB(), clickloc.y-0.25+Helpers.getParticlePosB(), clickloc.z-0.25+Helpers.getParticlePosB(), 10, 10, 10);
+				}
+			}
+
+			level.playPlayerSound(ModSounds.DRILL, SoundSource.PLAYERS, payload.sound_power()*8f, 1.0f);
+
 			Screenshake.add(payload.power());
 		});
 		ClientPlayNetworking.registerGlobalReceiver(PlayerHitTensionPayload.TYPE, (payload, context) -> {

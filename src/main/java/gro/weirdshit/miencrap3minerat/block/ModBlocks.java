@@ -3,6 +3,7 @@ package gro.weirdshit.miencrap3minerat.block;
 import java.util.function.Function;
 
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
+import gro.weirdshit.miencrap3minerat.ModRegistry;
 import gro.weirdshit.miencrap3minerat.ModSounds;
 // import gro.weirdshit.miencrap3minerat.block.classes.FaceRotatingBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.HorizontallyRotShapeBlock;
@@ -464,7 +465,7 @@ public class ModBlocks {
 	//public static RegisteredBlock aboba228666 = new GenericBlock("aboba228666", PrismarineLampBlock::new, SoundType.STONE, 1.0f,1.0f).reg();
 
 	public static RegisteredBlock DIRT_MINIBLOCKS = new GenericBlock("dirt_miniblocks", p -> new MiniBlocksBlock(p, Blocks.DIRT)).copyOf(Blocks.DIRT).reg();
-	public static RegisteredBlock STONE_MINIBLOCKS = new GenericBlock("stone_miniblocks", FallingMiniBlocksBlock::new).copyOf(Blocks.STONE).reg();
+	public static RegisteredBlock STONE_MINIBLOCKS = new GenericBlock("stone_miniblocks", p -> new MiniBlocksBlock(p, Blocks.STONE)).copyOf(Blocks.STONE).reg();
 	public static RegisteredBlock COBBLESTONE_MINIBLOCKS = new GenericBlock("cobblestone_miniblocks", p -> new MiniBlocksBlock(p, Blocks.COBBLESTONE)).copyOf(Blocks.COBBLESTONE).reg();
 	public static RegisteredBlock OAK_PLANKS_MINIBLOCKS = new GenericBlock("oak_planks_miniblocks", p -> new MiniBlocksBlock(p, Blocks.OAK_PLANKS)).copyOf(Blocks.OAK_PLANKS).reg();
 	public static RegisteredBlock SPRUCE_PLANKS_MINIBLOCKS = new GenericBlock("spruce_planks_miniblocks", p -> new MiniBlocksBlock(p, Blocks.SPRUCE_PLANKS)).copyOf(Blocks.SPRUCE_PLANKS).reg();
@@ -518,6 +519,10 @@ public class ModBlocks {
 
 	public static void generate() {
 		ModShapes.generate();
+
+		ModRegistry.MINIBLOCKS.set(Blocks.GRASS_BLOCK, DIRT_MINIBLOCKS.block);
+		ModRegistry.MINIBLOCKS.set(Blocks.PODZOL, DIRT_MINIBLOCKS.block);
+		ModRegistry.MINIBLOCKS.set(Blocks.STONE, STONE_MINIBLOCKS.block);
 		// Blocks.OAK_FENCE//SULFUR_BLOCK
 	}
 }

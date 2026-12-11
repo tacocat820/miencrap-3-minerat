@@ -13,6 +13,7 @@ import gro.weirdshit.miencrap3minerat.item.classes.FeatherSwordItem;
 import gro.weirdshit.miencrap3minerat.item.classes.FireExtinguisherItem;
 import gro.weirdshit.miencrap3minerat.item.classes.GlassOfWolfberryJuiceItem;
 import gro.weirdshit.miencrap3minerat.item.classes.HairdryerItem;
+import gro.weirdshit.miencrap3minerat.item.classes.HammerDrill;
 import gro.weirdshit.miencrap3minerat.item.classes.IronAppleItem;
 import gro.weirdshit.miencrap3minerat.item.classes.LavaPotionItem;
 import gro.weirdshit.miencrap3minerat.item.classes.LefisheItem;
@@ -39,6 +40,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -297,6 +299,7 @@ public class ModItems {
 	public static RegisteredItem<?> PPAP = ModItems.register("ppap", Item::new, new Item.Properties());
 	public static RegisteredItem<?> RICKROLL_CHECKER = ModItems.register("rickroll_checker", Item::new, new Item.Properties());
 	public static RegisteredItem<?> TENTENTENGOKUJIGOKUGOKU = ModItems.register("tententengokujigokugoku", Item::new, new Item.Properties());
+	public static RegisteredItem<?> ROTARY_HAMMER_DRILL = ModItems.register("rotary_hammer_drill", HammerDrill::new, new Item.Properties());
 	
 	public static void generate() {
 		// Items.CHEST
