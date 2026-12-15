@@ -9,11 +9,14 @@ import gro.weirdshit.miencrap3minerat.entity.ModEntityTypes;
 import gro.weirdshit.miencrap3minerat.net.classes.DolandAppearPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ShowOnscreenMessagePayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class M4mIntroCutscene extends AbstractCutsceneMarker<M4mIntroCutscene> {
 
@@ -54,6 +57,7 @@ public class M4mIntroCutscene extends AbstractCutsceneMarker<M4mIntroCutscene> {
         
         public void run(AbstractCutsceneMarker<M4mIntroCutscene> cutsceneMarker, long time) {
             
+            cutsceneMarker.dis().setblock(BlockPos.containing(-1028,  40,  -1055), Blocks.AIR.defaultBlockState());
             if (time == 0) cutsceneMarker.dis().disappear();
             
         }
@@ -98,6 +102,12 @@ public class M4mIntroCutscene extends AbstractCutsceneMarker<M4mIntroCutscene> {
     }
     public void disappear() {
         sendPayloadToNearbyPlayers(new DolandAppearPayload(-500));
+    }
+
+    public void setblock(BlockPos p, BlockState state) {
+        if (level()instanceof ServerLevel serverLevel) {
+            serverLevel.setBlockAndUpdate(p, state);
+        }
     }
     public void say(String trans, int r, int g, int b, float x, float y) {
         sendPayloadToNearbyPlayers(new ShowOnscreenMessagePayload(

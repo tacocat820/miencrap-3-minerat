@@ -6,10 +6,12 @@ import java.util.List;
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import gro.weirdshit.miencrap3minerat.entity.AbstractCutsceneMarker;
 import gro.weirdshit.miencrap3minerat.entity.ModEntityTypes;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.Level.ExplosionInteraction;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class TestCutscene extends AbstractCutsceneMarker<TestCutscene> {
 
@@ -22,6 +24,7 @@ public class TestCutscene extends AbstractCutsceneMarker<TestCutscene> {
         public void run(AbstractCutsceneMarker<TestCutscene> cutsceneMarker, long time) {
             MIENCRAP3MINERAT.LOGGER.info("DIES");
             
+            // -1028 40 -1055
             cutsceneMarker.dis().explode();
             cutsceneMarker.discard();
         }
