@@ -453,6 +453,7 @@ public class ModBlocks {
 	public static RegisteredBlock BACKROOMS_PORTAL = new GenericBlock("backrooms_portal", TheBackroomsPortalBlock.Block::new, SoundType.STONE, -1f,32000f).noCollision().noOcclusion().reg();
 	public static RegisteredBlock TWITTER = new GenericBlock("twitter", Block::new, SoundType.STONE, -1.0f,32000.0f).reg();
 	public static RegisteredBlock HEAVEN_GOODBYE = new GenericBlock("heaven_goodbye", SpecificHeavenGoodbyeBlock::new, SoundType.STONE, -1.0f,9999999.0f).reg();
+	public static RegisteredBlock MS = new GenericBlock("ms", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
 	
 	// mmmm stuff
 	public static RegisteredBlock MMMM_GRASS_FLOOR = new GenericBlock("mmmm_grass_floor", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
