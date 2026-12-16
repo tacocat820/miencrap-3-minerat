@@ -164,6 +164,10 @@ public class ModEntityTypes {
 			"teto",
 			EntityType.Builder.<Teto>of(Teto::new, MobCategory.CREATURE)
 					.sized(0.7f, 2.0f));
+	public static final EntityType<Toilet> TOILET = register(
+			"toilet",
+			EntityType.Builder.<Toilet>of(Toilet::new, MobCategory.CREATURE)
+					.sized(0.7f, 2.0f));
 	public static final EntityType<Anglerfish> ANGLERFISH = register(
 			"anglerfish",
 			EntityType.Builder.<Anglerfish>of(Anglerfish::new, MobCategory.CREATURE)
@@ -334,6 +338,7 @@ public class ModEntityTypes {
 		FabricDefaultAttributeRegistry.register(SLAVE, Slave.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(HOMELESS, Homeless.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(TETO, Teto.createCubeAttributes());
+		FabricDefaultAttributeRegistry.register(TOILET, Toilet.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(ANGLERFISH, Anglerfish.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(SACABAMBASPIS, Sacabambaspis.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(DAMN, Damn.createCubeAttributes());
