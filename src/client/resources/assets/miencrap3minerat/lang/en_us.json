@@ -326,6 +326,7 @@
   "entity.miencrap3minerat.slave": "Worker 0 pay",
   "entity.miencrap3minerat.homeless": "Homeless Villager",
   "entity.miencrap3minerat.teto": "Kasane Teto",
+  "entity.miencrap3minerat.toilet": "Toilet",
   "entity.miencrap3minerat.anglerfish": "Anglerfish",
   "entity.miencrap3minerat.damn": "Pukeko",
   "entity.miencrap3minerat.psycho": "Psycho",
@@ -499,6 +500,8 @@
   "adv.miencrap3minerat.brooms.desc": "enter the backrooms",
   "adv.miencrap3minerat.heaven": "You win",
   "adv.miencrap3minerat.heaven.desc": "enter heaven",
+  "adv.miencrap3minerat.cast": "this will affect the sssdfg population",
+  "adv.miencrap3minerat.cast.desc": "Neuter a toilet",
 
   "heaven_credits.hello": "MIENCRAP 3 MINERAT",
   "heaven_credits.1": "developrers:",

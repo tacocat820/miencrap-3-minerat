@@ -7,6 +7,7 @@ import gro.weirdshit.miencrap3minerat.entity.ModEntityTypes;
 import gro.weirdshit.miencrap3minerat.entity.Puffercopter;
 import gro.weirdshit.miencrap3minerat.entity.Toilet;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
@@ -45,6 +46,13 @@ public class ToiletRenderer extends MobRenderInterface {
             this.b = this.body.getChild("b");
         }
 
+        static double blend(double t) {
+            if (t <= 0.5)
+                return 2.0 * t * t;
+            t -= 0.5;
+            return 2.0 * t * (1.0 - t) + 0.5;
+        }
+
         public static LayerDefinition getTexturedModelData() {
         	MeshDefinition meshdefinition = new MeshDefinition();
             PartDefinition partdefinition = meshdefinition.getRoot();
@@ -76,6 +84,12 @@ public class ToiletRenderer extends MobRenderInterface {
             this.seat.xRot = Mth.cos(limbSwingAnimationProgress * 1.5f + Mth.PI) * 0.5f * limbSwingAmplitude;
             this.body.xRot = Mth.cos(limbSwingAnimationProgress * 1.5f + Mth.PI) * 0.5f * limbSwingAmplitude;
             this.body.x += Mth.cos(limbSwingAnimationProgress * 1.5f + Mth.PI) * 7.5f * limbSwingAmplitude;
+
+
+            float b = (float)blend(state.pregnancyAnimation * 3.14 / 2.0);
+            this.seat.xRot += b;
+
+            if (state.passengers) this.seat.xRot = 2.0f;
         }
     }
     public static class EntityRenderer extends MobRenderer<Toilet, RenderState, Model> {
@@ -93,6 +107,16 @@ public class ToiletRenderer extends MobRenderInterface {
         @Override
         public void extractRenderState(Toilet entity, RenderState state, float tickProgress) {
             super.extractRenderState(entity, state, tickProgress);
+
+            long pregnancy = entity.level().getGameTime() - entity.getLastPregnancy();
+            if (pregnancy > 500) {
+                state.pregnancyAnimation = 1.0;
+            } else {
+                state.pregnancyAnimation = ((double)pregnancy + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true)) / 500.0;
+            }
+            
+            if (entity.getPassengers().size() > 0) state.passengers = true; 
+            else state.passengers = false;
         }
 
         @Override
@@ -103,6 +127,8 @@ public class ToiletRenderer extends MobRenderInterface {
 
     public static class RenderState extends LivingEntityRenderState {
         
+        double pregnancyAnimation = 0.0;
+        boolean passengers = false;
     }
 
     public static void register(ModelLayerLocation location) {

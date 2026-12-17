@@ -167,7 +167,7 @@ public class ModEntityTypes {
 	public static final EntityType<Toilet> TOILET = register(
 			"toilet",
 			EntityType.Builder.<Toilet>of(Toilet::new, MobCategory.CREATURE)
-					.sized(0.7f, 2.0f));
+					.sized(0.7f, 2.1f));
 	public static final EntityType<Anglerfish> ANGLERFISH = register(
 			"anglerfish",
 			EntityType.Builder.<Anglerfish>of(Anglerfish::new, MobCategory.CREATURE)

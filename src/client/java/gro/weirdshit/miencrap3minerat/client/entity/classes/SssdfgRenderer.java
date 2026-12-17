@@ -3,9 +3,11 @@ package gro.weirdshit.miencrap3minerat.client.entity.classes;
 import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import gro.weirdshit.miencrap3minerat.client.entity.MobRenderInterface;
 import gro.weirdshit.miencrap3minerat.client.entity.ModEntityModelLayers;
+import gro.weirdshit.miencrap3minerat.entity.Baa;
 import gro.weirdshit.miencrap3minerat.entity.ModEntityTypes;
 import gro.weirdshit.miencrap3minerat.entity.Sssdfg;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -47,27 +49,34 @@ public class SssdfgRenderer extends MobRenderInterface {
             this.leg6 = this.bodey.getChild("leg6");
         }
 
+        static double blend(double t) {
+            if (t <= 0.5)
+                return 2.0 * t * t;
+            t -= 0.5;
+            return 2.0 * t * (1.0 - t) + 0.5;
+        }
+
         public static LayerDefinition getTexturedModelData() {
             MeshDefinition meshdefinition = new MeshDefinition();
             PartDefinition partdefinition = meshdefinition.getRoot();
 
-            PartDefinition bodey = partdefinition.addOrReplaceChild("bodey", CubeListBuilder.create().texOffs(0, 0).addBox(4.0F, 12.0F, -1.0F, 8.0F, 8.0F, 25.0F, new CubeDeformation(0.0F)), PartPose.offset(-8.0F, 1.0F, -12.0F));
+            PartDefinition bodey = partdefinition.addOrReplaceChild("bodey", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -4.0F, -13.0F, 8.0F, 8.0F, 25.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 17.0F, 0.0F));
 
             PartDefinition hed = bodey.addOrReplaceChild("hed", CubeListBuilder.create().texOffs(0, 33).addBox(-6.0F, -12.0F, -5.0F, 12.0F, 12.0F, 10.0F, new CubeDeformation(0.0F))
             .texOffs(44, 33).addBox(3.0F, -18.0F, -5.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(0.0F))
-            .texOffs(44, 43).addBox(-7.0F, -18.0F, -5.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(8.0F, 12.0F, 0.0F));
+            .texOffs(44, 43).addBox(-7.0F, -18.0F, -5.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -4.0F, -12.0F));
 
-            PartDefinition leg = bodey.addOrReplaceChild("leg", CubeListBuilder.create().texOffs(44, 53).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(11.0F, 23.0F, 10.0F));
+            PartDefinition leg = bodey.addOrReplaceChild("leg", CubeListBuilder.create().texOffs(44, 53).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(3.0F, 7.0F, -2.0F));
 
-            PartDefinition leg2 = bodey.addOrReplaceChild("leg2", CubeListBuilder.create().texOffs(0, 55).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 23.0F, 10.0F));
+            PartDefinition leg2 = bodey.addOrReplaceChild("leg2", CubeListBuilder.create().texOffs(0, 55).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-8.0F, 7.0F, -2.0F));
 
-            PartDefinition leg3 = bodey.addOrReplaceChild("leg3", CubeListBuilder.create().texOffs(24, 55).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(11.0F, 23.0F, 21.0F));
+            PartDefinition leg3 = bodey.addOrReplaceChild("leg3", CubeListBuilder.create().texOffs(24, 55).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(3.0F, 7.0F, 9.0F));
 
-            PartDefinition leg4 = bodey.addOrReplaceChild("leg4", CubeListBuilder.create().texOffs(12, 55).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 23.0F, 21.0F));
+            PartDefinition leg4 = bodey.addOrReplaceChild("leg4", CubeListBuilder.create().texOffs(12, 55).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-8.0F, 7.0F, 9.0F));
 
-            PartDefinition leg5 = bodey.addOrReplaceChild("leg5", CubeListBuilder.create().texOffs(56, 53).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(11.0F, 23.0F, 32.0F));
+            PartDefinition leg5 = bodey.addOrReplaceChild("leg5", CubeListBuilder.create().texOffs(56, 53).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(3.0F, 7.0F, 20.0F));
 
-            PartDefinition leg6 = bodey.addOrReplaceChild("leg6", CubeListBuilder.create().texOffs(36, 59).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 23.0F, 32.0F));
+            PartDefinition leg6 = bodey.addOrReplaceChild("leg6", CubeListBuilder.create().texOffs(36, 59).addBox(1.0F, -3.0F, -11.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-8.0F, 7.0F, 20.0F));
 
             return LayerDefinition.create(meshdefinition, 128, 128);
         }
@@ -88,8 +97,14 @@ public class SssdfgRenderer extends MobRenderInterface {
             this.leg4.y -= Mth.abs(Mth.sin(limbSwingAnimationProgress * 0.8f) * 7.4f * limbSwingAmplitude);
             this.leg5.y -= Mth.abs(Mth.cos(limbSwingAnimationProgress * 0.8f + Mth.PI) * 7.4f * limbSwingAmplitude);
             this.leg6.y -= Mth.abs(Mth.sin(limbSwingAnimationProgress * 0.8f) * 7.4f * limbSwingAmplitude);
+            
+            float b = (float)blend(state.birthAnimation);
+            this.bodey.xScale *= b;
+            this.bodey.yScale *= b;
+            this.bodey.zScale *= b;
         }
     }
+
     public static class EntityRenderer extends MobRenderer<Sssdfg, RenderState, Model> {
         private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MIENCRAP3MINERAT.MOD_ID, "textures/entity/sssdfg.png");
 
@@ -106,10 +121,25 @@ public class SssdfgRenderer extends MobRenderInterface {
         public Identifier getTextureLocation(RenderState state) {
             return TEXTURE;
         }
+
+        @Override
+        public void extractRenderState(Sssdfg entity, RenderState state, float tickProgress) {
+            super.extractRenderState(entity, state, tickProgress);
+            
+            long lifetime = entity.level().getGameTime() - entity.getBirthTime();
+            if (lifetime > 100) {
+                state.birthAnimation = 1.0;
+            } else {
+                state.birthAnimation = ((double)lifetime + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true)) / 100.0;
+            }
+            
+        }
+
     }
 
     public static class RenderState extends LivingEntityRenderState {
         
+        double birthAnimation = 0.0;
     }
 
     public static void register(ModelLayerLocation location) {
