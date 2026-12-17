@@ -271,7 +271,8 @@ public class ModBlocks {
 	public static RegisteredBlock TABLE = new GenericBlock("table", p -> new HorizontallyRotatingBlock(p).shape(Block.column(14.0, 0.0, 16.0)), SoundType.WOOD,0.5f, 4.5f).tool(WithTool.AXE).reg();
 	public static RegisteredBlock HELL_STONE = new GenericBlock("hell_stone", Block::new, SoundType.STONE,-1f, -1f).tool(WithTool.PICKAXE).reg();
 	public static RegisteredBlock HELL_STONE_WEDGE = new GenericBlock("hell_stone_wedge", p -> new HorizontallyRotShapeBlock(p).shape(ModShapes.WEDGE), SoundType.STONE,-1f, -1f).tool(WithTool.PICKAXE).reg();
-    public static RegisteredBlock DRIED_GHAST = new GenericBlock("dried_ghast", p -> new HorizontallyRotatingBlock(p).shape(Block.column(9.0, 0.0, 11.0)), SoundType.CROP,1.0f,1.5f).noOcclusion().reg();
+	public static RegisteredBlock HELL_STONE_MINIBLOCKS = new GenericBlock("hell_stone_miniblocks", p -> new MiniBlocksBlock(p)).copyOf(HELL_STONE.block).reg();
+	public static RegisteredBlock DRIED_GHAST = new GenericBlock("dried_ghast", p -> new HorizontallyRotatingBlock(p).shape(Block.column(9.0, 0.0, 11.0)), SoundType.CROP,1.0f,1.5f).noOcclusion().reg();
     public static RegisteredBlock PLASTIC_BLOCK = new GenericBlock("plastic_block", Block::new, SoundType.MUD,3.0f,1.5f).tool(WithTool.HOE).reg();
 	public static RegisteredBlock PLASTIC_MINIBLOCKS = new GenericBlock("plastic_miniblocks", p -> new MiniBlocksBlock(p, PLASTIC_BLOCK.block)).copyOf(PLASTIC_BLOCK.block).reg();
 	public static RegisteredBlock ORANGE_WOOD = new GenericBlock("orange_wood", RotatedPillarBlock::new, SoundType.BAMBOO_WOOD_HANGING_SIGN,2.0f,1.5f).ignitedByLava().tool(WithTool.AXE).reg();
@@ -330,6 +331,7 @@ public class ModBlocks {
 	public static RegisteredBlock PC_MINIBLOCKS = new GenericBlock("pc_miniblocks", p -> new MiniBlocksBlock(p)).tool(WithTool.PICKAXE).copyOf(PC.block).reg();
 
 	public static RegisteredBlock ROTTEN_FLESH_BLOCK = new GenericBlock("rotten_flesh_block", Block::new, SoundType.MUD, 0.5f,1.0f, WithTool.HOE).reg();
+	public static RegisteredBlock ROTTEN_FLESH_MINIBLOCKS = new GenericBlock("rotten_flesh_miniblocks", p -> new MiniBlocksBlock(p, ROTTEN_FLESH_BLOCK.block)).copyOf(ROTTEN_FLESH_BLOCK.block).reg();
 	public static RegisteredBlock DIE = new GenericBlock("die", SpecificDieBlock::new, SoundType.GRASS, 0.0f,0.0f).noCollision().noOcclusion().reg();
 	public static RegisteredBlock ICICLE = new GenericBlock("icicle", p-> new HangingFallingBlock(p).shape(ModShapes.ICICLE_SHAPE).dustColor(3507428), SoundType.GLASS, 0.2f,0.0f).noOcclusion().reg();
 	public static RegisteredBlock CURSED_DIRT = new GenericBlock("cursed_dirt", Block::new, SoundType.AMETHYST, 5.0f,0.0f, WithTool.HOE).noOcclusion().reg();
@@ -454,7 +456,8 @@ public class ModBlocks {
 	public static RegisteredBlock TWITTER = new GenericBlock("twitter", Block::new, SoundType.STONE, -1.0f,32000.0f).reg();
 	public static RegisteredBlock HEAVEN_GOODBYE = new GenericBlock("heaven_goodbye", SpecificHeavenGoodbyeBlock::new, SoundType.STONE, -1.0f,9999999.0f).reg();
 	public static RegisteredBlock MS = new GenericBlock("ms", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
-	
+	public static RegisteredBlock MS_MINIBLOCKS = new GenericBlock("ms_miniblocks", p -> new MiniBlocksBlock(p, MS.block)).copyOf(MS.block).reg();
+
 	// mmmm stuff
 	public static RegisteredBlock MMMM_GRASS_FLOOR = new GenericBlock("mmmm_grass_floor", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
 	public static RegisteredBlock MMMM_CONCRETE_FLOOR = new GenericBlock("mmmm_concrete_floor", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
