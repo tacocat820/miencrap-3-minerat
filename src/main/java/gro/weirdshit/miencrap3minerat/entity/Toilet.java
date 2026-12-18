@@ -10,6 +10,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -134,7 +135,20 @@ public class Toilet extends PathfinderMob implements PlayerRideable {
 			Sssdfg baby = ModEntityTypes.SSSDFG.create(level(), EntitySpawnReason.BREEDING);
 			baby.setPos(this.position().add(0, 0.3, 0));
 			baby.setBirthTime(level().getGameTime());
-			baby.setDeltaMovement(0.0, 0.5, 0.0);
+
+			float s = Mth.sin(this.getYHeadRot() * (float) (Math.PI / 180.0)) * 1.0f;
+			float c = Mth.cos(this.getYHeadRot() * (float) (Math.PI / 180.0)) * 1.0f;
+
+			MIENCRAP3MINERAT.LOGGER.info(String.valueOf(this.getYHeadRot() * (float) (Math.PI / 180.0)));
+			MIENCRAP3MINERAT.LOGGER.info(String.valueOf(s));
+			MIENCRAP3MINERAT.LOGGER.info(String.valueOf(c));
+			MIENCRAP3MINERAT.LOGGER.info("-----");
+
+			baby.setDeltaMovement(s, 0.5, -c);
+			
+			this.playSound(ModSounds.S);
+			baby.setNoAi(true);
+
 			level().addFreshEntity(baby);
 			
 		}

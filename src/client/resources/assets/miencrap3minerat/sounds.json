@@ -279,6 +279,8 @@
 	{"category": "player","sounds": [{"name": "miencrap3minerat:damn","stream": false}]},
 	"tp":
 	{"category": "player","sounds": [{"name": "miencrap3minerat:tp","stream": false}]},
+	"s":
+	{"category": "player","sounds": [{"name": "miencrap3minerat:s","stream": false}]},
 
 
 	"ed2_scream": {
