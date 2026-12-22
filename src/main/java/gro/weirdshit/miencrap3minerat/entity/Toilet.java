@@ -139,11 +139,6 @@ public class Toilet extends PathfinderMob implements PlayerRideable {
 			float s = Mth.sin(this.getYHeadRot() * (float) (Math.PI / 180.0)) * 1.0f;
 			float c = Mth.cos(this.getYHeadRot() * (float) (Math.PI / 180.0)) * 1.0f;
 
-			MIENCRAP3MINERAT.LOGGER.info(String.valueOf(this.getYHeadRot() * (float) (Math.PI / 180.0)));
-			MIENCRAP3MINERAT.LOGGER.info(String.valueOf(s));
-			MIENCRAP3MINERAT.LOGGER.info(String.valueOf(c));
-			MIENCRAP3MINERAT.LOGGER.info("-----");
-
 			baby.setDeltaMovement(s, 0.5, -c);
 			
 			this.playSound(ModSounds.S);

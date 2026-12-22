@@ -136,6 +136,10 @@ public class ModEntityTypes {
 			"steve_jobs",
 			EntityType.Builder.<SteveJobs>of(SteveJobs::new, MobCategory.CREATURE)
 					.sized(0.7f, 3.0f));
+	public static final EntityType<Plumber> PLUMBER = register(
+			"plumber",
+			EntityType.Builder.<Plumber>of(Plumber::new, MobCategory.CREATURE)
+					.sized(0.7f, 3.0f));
 	public static final EntityType<Psychotherapist> PSYCHOTHERAPIST = register(
 			"psychotherapist",
 			EntityType.Builder.<Psychotherapist>of(Psychotherapist::new, MobCategory.CREATURE)
@@ -330,6 +334,7 @@ public class ModEntityTypes {
 		FabricDefaultAttributeRegistry.register(HOOORSE, Hooorse.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(HANGING_VILLAGER, HangingVillager.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(STEVE_JOBS, SteveJobs.createCubeAttributes());
+		FabricDefaultAttributeRegistry.register(PLUMBER, Plumber.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(PSYCHOTHERAPIST, Psychotherapist.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(HMMM, Hmmm.createCubeAttributes());
 		FabricDefaultAttributeRegistry.register(WATER_DEER, WaterDeer.createCubeAttributes());
