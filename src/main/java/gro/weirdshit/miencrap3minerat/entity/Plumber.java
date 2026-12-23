@@ -1,67 +1,57 @@
 package gro.weirdshit.miencrap3minerat.entity;
 
+import java.util.OptionalInt;
+
 import org.jetbrains.annotations.Nullable;
 
+import gro.weirdshit.miencrap3minerat.ModSounds;
+import gro.weirdshit.miencrap3minerat.block.ModFluids;
+import gro.weirdshit.miencrap3minerat.item.ModItems;
+import gro.weirdshit.miencrap3minerat.menu.classes.PlumberMenu;
+import gro.weirdshit.miencrap3minerat.net.classes.PlumberOffersPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
-import net.minecraft.world.BossEvent.BossBarColor;
-import net.minecraft.world.BossEvent.BossBarOverlay;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
-import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.ZombieAttackGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.network.syncher.SynchedEntityData.Builder;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.cow.Cow;
-import net.minecraft.world.entity.animal.golem.IronGolem;
-import net.minecraft.world.entity.animal.pig.Pig;
-import net.minecraft.world.entity.animal.turtle.Turtle;
-import net.minecraft.world.entity.boss.wither.WitherBoss;
-import net.minecraft.world.entity.monster.EnderMan;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.monster.zombie.Zombie;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.Merchant;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
+import net.minecraft.world.inventory.MerchantMenu;
 
 
-public class Plumber extends PathfinderMob {
+public class Plumber extends PathfinderMob implements Merchant {
 	
+	private @Nullable Player tradingPlayer;
 	public Plumber(Level world) {
 		this(ModEntityTypes.PLUMBER, world);
+	}
+
+	public static MerchantOffers offers = null;
+
+	public static MerchantOffers generateOffers() {
+		MerchantOffers merchantOffers = new MerchantOffers();
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.RAM.item, 10), new ItemStack(ModItems.METH.item, 12), 99999, 10, 1.0f));
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.FRENCH.item, 1), new ItemStack(ModItems.WRENCH.item), 99999, 10, 1.0f));
+		
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.MONITORING.item, 64), new ItemStack(ModItems.RICKROLL_CHECKER.item), 99999, 10, 1.0f));
+
+		return merchantOffers;
 	}
 
 	public Plumber(EntityType<? extends Plumber> entityType, Level world) {
@@ -88,4 +78,98 @@ public class Plumber extends PathfinderMob {
       this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
       this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
     }
+
+	@Override
+	public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
+		//ItemStack itemStack = player.getItemInHand(hand);
+
+		if (!this.level().isClientSide()) {
+			this.startTrading(player);
+		}
+
+		return InteractionResult.SUCCESS;
+	}
+	
+	private void startTrading(final Player player) {
+		this.setTradingPlayer(player);
+		this.tradingScreen(player, this.getDisplayName(), 777777);
+	}
+
+	public void tradingScreen(final Player player, final Component title, final int level) {
+		OptionalInt containerId = player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new PlumberMenu(id, inventory, this), title));
+		if (containerId.isPresent()) {
+			MerchantOffers offers = this.getOffers();
+			if (!offers.isEmpty() && player instanceof ServerPlayer serverPlayer) {
+				ServerPlayNetworking.send(serverPlayer, new PlumberOffersPayload(containerId.getAsInt(), offers));
+				
+			}
+		}
+	}
+
+
+	protected @Nullable SoundEvent getAmbientSound() {
+		return ModSounds.IAMPLUMBER;
+	}
+
+
+	@Override
+	public void setTradingPlayer(final @Nullable Player player) {
+		boolean shouldStop = this.getTradingPlayer() != null && player == null;
+		this.tradingPlayer = player;
+		if (shouldStop) {
+			this.stopTrading();
+		}
+	}
+
+	protected void stopTrading() {
+		this.setTradingPlayer(null);
+	}
+
+
+	public @Nullable Player getTradingPlayer() {
+		return this.tradingPlayer;
+	}
+
+	public MerchantOffers getOffers() {
+		if (offers == null) offers = generateOffers();
+		return offers;
+	}
+
+	public void overrideOffers(MerchantOffers offers) {
+
+	}
+
+	public void notifyTrade(MerchantOffer offer) {
+
+	}
+
+	public void notifyTradeUpdated(ItemStack itemStack) {
+		this.playSound(ModSounds.S);
+	}
+
+	public int getVillagerXp() {
+		return 9999;
+	}
+
+	public void overrideXp(final int xp) {
+
+	}
+
+	public boolean showProgressBar() {
+		return false;
+	}
+
+	public SoundEvent getNotifyTradeSound() {
+		return ModSounds.S;
+	}
+
+
+	public boolean isClientSide() {
+		return false;
+	}
+
+	public boolean stillValid(Player player) {
+		return this.getTradingPlayer() == player && this.isAlive() && player.isWithinEntityInteractionRange(this, 4.0);
+	}
+
 }

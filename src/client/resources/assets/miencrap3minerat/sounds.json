@@ -281,6 +281,8 @@
 	{"category": "player","sounds": [{"name": "miencrap3minerat:tp","stream": false}]},
 	"s":
 	{"category": "player","sounds": [{"name": "miencrap3minerat:s","stream": false}]},
+    "iamplumber":
+	{"category": "player","sounds": [{"name": "miencrap3minerat:iamplumber","stream": false}]},
 
 
 	"ed2_scream": {

@@ -8,11 +8,13 @@ import gro.weirdshit.miencrap3minerat.MIENCRAP3MINERAT;
 import gro.weirdshit.miencrap3minerat.ModParticles;
 import gro.weirdshit.miencrap3minerat.ModSounds;
 import gro.weirdshit.miencrap3minerat.menu.ModMenuType;
+import gro.weirdshit.miencrap3minerat.menu.classes.PlumberMenu;
 import gro.weirdshit.miencrap3minerat.net.classes.CT2RecipesPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.DolandAppearPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.FlashPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.HammerDrillPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.PlayerHitTensionPayload;
+import gro.weirdshit.miencrap3minerat.net.classes.PlumberOffersPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ReverseTransitionTeleportingPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ScreenshakePayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ServerClientItemDesyncWhenTheItemIsAirWorkaroundPayload;
@@ -25,6 +27,7 @@ import gro.weirdshit.miencrap3minerat.net.classes.WtfPayload;
 import gro.weirdshit.miencrap3minerat.client.entity.ModEntityModelLayers;
 import gro.weirdshit.miencrap3minerat.client.mixin.MakeSetPostEffectPublicMixin;
 import gro.weirdshit.miencrap3minerat.client.screens.CTableScreen;
+import gro.weirdshit.miencrap3minerat.client.screens.PlumberScreen;
 import gro.weirdshit.miencrap3minerat.client.screens.WatercoolerScreen;
 import gro.weirdshit.miencrap3minerat.client.skyboxes.Pipelines;
 import gro.weirdshit.miencrap3minerat.client.skyboxes.meta.M4mSkybox;
@@ -84,11 +87,14 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.PacketUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
@@ -186,6 +192,7 @@ public class MIENCRAP3MINERATClient implements ClientModInitializer {
 		//MENUS
 		MenuScreens.register(ModMenuType.WATERCOOLER, WatercoolerScreen::new);
 		MenuScreens.register(ModMenuType.CRAFTING_TABLE_2, CTableScreen::new);
+		MenuScreens.register(ModMenuType.PLUMBER_MENU, PlumberScreen::new);
 		
 		ClientTickEvents.START_CLIENT_TICK.register(m -> Music.onClientTick(m)); 
 		ClientTickEvents.START_CLIENT_TICK.register(m -> {	
@@ -403,6 +410,13 @@ public class MIENCRAP3MINERATClient implements ClientModInitializer {
 		});
 		ClientPlayNetworking.registerGlobalReceiver(ShowOnscreenMessagePayload.TYPE, (payload, context) -> {
 			OnscreenMessage.set(payload.trans(), payload.r(), payload.g(), payload.b(), payload.x(), payload.y(), payload.duration());
+		});
+		ClientPlayNetworking.registerGlobalReceiver(PlumberOffersPayload.TYPE, (payload, context) -> {
+			
+			AbstractContainerMenu menu = Minecraft.getInstance().player.containerMenu;
+			if (payload.id() == menu.containerId && menu instanceof PlumberMenu merchantMenu) {
+				merchantMenu.setOffers(payload.offers());
+			}
 		});
 
 		BlockEntityRenderers.register(ModBlockEntities.STATIC_ENTITY_TYPE, StaticBlockRenderer.Renderer::new);

@@ -7,6 +7,7 @@ import gro.weirdshit.miencrap3minerat.net.classes.DolandAppearPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.FlashPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.HammerDrillPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.PlayerHitTensionPayload;
+import gro.weirdshit.miencrap3minerat.net.classes.PlumberOffersPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ReverseTransitionTeleportingPayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ScreenshakePayload;
 import gro.weirdshit.miencrap3minerat.net.classes.ServerClientItemDesyncWhenTheItemIsAirWorkaroundPayload;
@@ -40,6 +41,7 @@ public class ModPackets {
     public static CustomPacketPayload.TypeAndCodec<?, ?> START_CREDITS_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(StartCreditsPayload.TYPE, StartCreditsPayload.CODEC);
     public static CustomPacketPayload.TypeAndCodec<?, ?> SHOW_ONSCREEN_MESSAGE_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(ShowOnscreenMessagePayload.TYPE, ShowOnscreenMessagePayload.CODEC);
     public static CustomPacketPayload.TypeAndCodec<?, ?> DOLAND_APPEAR_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(DolandAppearPayload.TYPE, DolandAppearPayload.CODEC);
+    public static CustomPacketPayload.TypeAndCodec<?, ?> PLUMBER_OFFERS_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(PlumberOffersPayload.TYPE, PlumberOffersPayload.CODEC);
     
     //public static CustomPacketPayload.TypeAndCodec<?, ?> MICROWAVE_SOUND_PAYLOAD = PayloadTypeRegistry.clientboundPlay().register(MicrowaveSoundPayload.TYPE, MicrowaveSoundPayload.CODEC);
 

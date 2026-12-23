@@ -54,7 +54,7 @@ public class PlumberRenderer extends MobRenderInterface {
 
             
 
-            bb_main.setRotation(MODEL_Y_OFFSET, MODEL_Y_OFFSET, MODEL_Y_OFFSET);
+            //bb_main.setRotation(MODEL_Y_OFFSET, MODEL_Y_OFFSET, MODEL_Y_OFFSET);
         }
     }
     public static class EntityRenderer extends MobRenderer<Plumber, RenderState, Model> {
