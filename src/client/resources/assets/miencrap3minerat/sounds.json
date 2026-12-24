@@ -283,6 +283,8 @@
 	{"category": "player","sounds": [{"name": "miencrap3minerat:s","stream": false}]},
     "iamplumber":
 	{"category": "player","sounds": [{"name": "miencrap3minerat:iamplumber","stream": false}]},
+	"ost.organoid":
+	{"category": "music","sounds": [{"name": "miencrap3minerat:ost/organoid","stream": true}]},
 
 
 	"ed2_scream": {

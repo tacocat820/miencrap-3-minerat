@@ -135,12 +135,12 @@ public class Toilet extends PathfinderMob implements PlayerRideable {
 			Sssdfg baby = ModEntityTypes.SSSDFG.create(level(), EntitySpawnReason.BREEDING);
 			baby.setPos(this.position().add(0, 0.3, 0));
 			baby.setBirthTime(level().getGameTime());
+			baby.lastThrow = level().getGameTime();
 
 			float s = Mth.sin(this.getYHeadRot() * (float) (Math.PI / 180.0)) * 1.0f;
 			float c = Mth.cos(this.getYHeadRot() * (float) (Math.PI / 180.0)) * 1.0f;
 
 			baby.setDeltaMovement(s, 0.5, -c);
-			
 			this.playSound(ModSounds.S);
 			baby.setNoAi(true);
 

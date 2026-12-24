@@ -162,7 +162,8 @@ public class Music {
                 });
                 else if (CurrentBiome.is(ORANGE)) return Choose(new SoundEvent[]{
                     MusicSounds.OAPPLE,
-                    MusicSounds.DESIRABLE_ORANGE
+                    MusicSounds.DESIRABLE_ORANGE,
+                    MusicSounds.ORGANOID,
                 });
                 else if (CurrentBiome.is(HEAVEN)) return Choose(new SoundEvent[]{
                     MusicSounds.RAT,

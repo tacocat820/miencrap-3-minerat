@@ -87,6 +87,7 @@ public class MusicSounds {
     public static final SoundEvent DESIRABLE_ORANGE = registerSound("ost.do");
     public static final SoundEvent A_CAT_ATE_ME = registerSound("ost.a_cat_ate_me");
     public static final SoundEvent BLOCKS_AND_SHIT_MEIJI = registerSound("ost.blocksandshit_meiji");
+    public static final SoundEvent ORGANOID = registerSound("ost.organoid");
     
     private static SoundEvent registerSound(String id) {
 		Identifier identifier = Identifier.fromNamespaceAndPath(MIENCRAP3MINERAT.MOD_ID, id);
