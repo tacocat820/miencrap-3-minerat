@@ -34,6 +34,7 @@ import gro.weirdshit.miencrap3minerat.block.classes.SpecificHeavenGoodbyeBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.SpecificKebabBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.SpecificLegoBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.SpecificLiveBlock;
+import gro.weirdshit.miencrap3minerat.block.classes.SpecificMetalPipeBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.SpecificNetherBedBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.SpecificObamiumBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.SpecificPackageBlock;
@@ -457,7 +458,8 @@ public class ModBlocks {
 	public static RegisteredBlock HEAVEN_GOODBYE = new GenericBlock("heaven_goodbye", SpecificHeavenGoodbyeBlock::new, SoundType.STONE, -1.0f,9999999.0f).reg();
 	public static RegisteredBlock MS = new GenericBlock("ms", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
 	public static RegisteredBlock MS_MINIBLOCKS = new GenericBlock("ms_miniblocks", p -> new MiniBlocksBlock(p, MS.block)).copyOf(MS.block).reg();
-
+	public static RegisteredBlock METAL_PIPE = new GenericBlock("metal_pipe", SpecificMetalPipeBlock::new, SoundType.STONE, 1.0f,1.0f).reg();
+	
 	// mmmm stuff
 	public static RegisteredBlock MMMM_GRASS_FLOOR = new GenericBlock("mmmm_grass_floor", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
 	public static RegisteredBlock MMMM_CONCRETE_FLOOR = new GenericBlock("mmmm_concrete_floor", Block::new, SoundType.STONE, 1.0f,1.0f).reg();

@@ -5,7 +5,6 @@ import java.util.OptionalInt;
 import org.jetbrains.annotations.Nullable;
 
 import gro.weirdshit.miencrap3minerat.ModSounds;
-import gro.weirdshit.miencrap3minerat.block.ModFluids;
 import gro.weirdshit.miencrap3minerat.item.ModItems;
 import gro.weirdshit.miencrap3minerat.menu.classes.PlumberMenu;
 import gro.weirdshit.miencrap3minerat.net.classes.PlumberOffersPayload;
@@ -32,8 +31,6 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.MerchantMenu;
-
 
 public class Plumber extends PathfinderMob implements Merchant {
 	
