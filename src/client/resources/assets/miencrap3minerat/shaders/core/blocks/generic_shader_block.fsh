@@ -61,7 +61,9 @@ void main() {
         );
     }
     else if (m3mType == 5) { //BACKROOMS portal
-        vec3 Pos2 = Pos * 2;
+        float dist = sqrt(Pos.x*Pos.x + Pos.y*Pos.y + Pos.z*Pos.z);
+
+        vec3 Pos2 = Pos / dist * 15;
         float t0 = (vertexColor.r*6*3.145*2 + Pos2.x+Pos2.z);
         float t1 = (vertexColor.r*6*3.145*2 + Pos2.y+Pos2.z);
         float t2 = (vertexColor.r*6*3.145*2 + Pos2.x+Pos2.y);
@@ -87,7 +89,7 @@ void main() {
             discard;
         }
     }
-    else if (m3mType == 7) { //IDK 1
+    else if (m3mType == 999) { //IDK 1
         float t0 = (vertexColor.r*5*3.145*2 + Pos.x+Pos.z);
         float t1 = (vertexColor.r*5*3.145*2 + Pos.y+Pos.z);
         float t2 = (vertexColor.r*5*3.145*2 + Pos.x+Pos.y);
@@ -101,7 +103,12 @@ void main() {
             0.85
         );
     }
-    else if (m3mType == 8) { // IDK 2
+    else if (m3mType == 7) { // poolrooms sky
+        float dist = sqrt(Pos.x*Pos.x + Pos.y*Pos.y + Pos.z*Pos.z);
+        float P = Pos.y / dist * 20;
+        color = vec4(abs(sin(P)), 0, 0, 1.0);
+    }
+    else if (m3mType == 255) { // IDK 2
         float t0 = Pos.z + Pos.y - vertexColor.r * 3.145*2 + 0.3;
         float t1 = Pos.x - Pos.y + vertexColor.r * 3.145*2 - 0.2;
         float t2 = - Pos.x + Pos.z + vertexColor.r * 3.145*2 - 0.2;

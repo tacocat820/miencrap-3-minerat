@@ -301,6 +301,10 @@ public class ModItems {
 	public static RegisteredItem<?> TENTENTENGOKUJIGOKUGOKU = ModItems.register("tententengokujigokugoku", Item::new, new Item.Properties());
 	public static RegisteredItem<?> ROTARY_HAMMER_DRILL = ModItems.register("rotary_hammer_drill", HammerDrill::new, new Item.Properties());
 	
+	public static RegisteredItem<?> PLOMBIR = ModItems.register(
+		"plombir", Item::new, new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(4.8f).build())
+	);
+
 	public static void generate() {
 		// Items.CHEST
 	}

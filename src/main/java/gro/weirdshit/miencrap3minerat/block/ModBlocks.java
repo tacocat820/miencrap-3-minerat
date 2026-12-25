@@ -56,6 +56,7 @@ import gro.weirdshit.miencrap3minerat.block.classes.TheLiquidMatrix;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMatrixBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMicrowaveBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.ThePlateBlock;
+import gro.weirdshit.miencrap3minerat.block.classes.ThePoolroomsWindow;
 import gro.weirdshit.miencrap3minerat.block.classes.TheTapePlayerBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheWaveBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TransparentConnectedTextureBlock;
@@ -438,8 +439,6 @@ public class ModBlocks {
 	public static RegisteredBlock NETHER_BED = new GenericBlock("nether_bed", SpecificNetherBedBlock::new, SoundType.VAULT, 0.1f,1.0f).reg();
 	public static RegisteredBlock EYE = new GenericBlock("eye", Block::new, SoundType.SOUL_SAND, -1.0f,1000.0f).reg();
 	
-	public static RegisteredBlock CERAMIC_TILES = new GenericBlock("ceramic_tiles", Block::new, SoundType.STONE, 2.0f,1.0f).reg();
-	public static RegisteredBlock CERAMIC_TILES_MINIBLOCKS = new GenericBlock("ceramic_tiles_miniblocks", p -> new MiniBlocksBlock(p, CERAMIC_TILES.block)).copyOf(CERAMIC_TILES.block).reg();
 	public static RegisteredBlock CONVEYOR_BELT = new GenericBlock("conveyor_belt", SpecificConveyorBlock::new, SoundType.STONE, 1.0f,1.0f).noOcclusion().reg();
 	public static RegisteredBlock ESCALATOR = new GenericBlock("escalator", p -> new SpecificEscalatorBlock(p).shape(ModShapes.WEDGE), SoundType.STONE, 1.0f,1.0f).noOcclusion().reg();
 	public static RegisteredBlock EPIC_CONVEYOR_BELT = new GenericBlock("epic_conveyor_belt", SpecificEpicConveyorBlock::new, SoundType.STONE, 1.0f,1.0f).noOcclusion().reg();
@@ -467,9 +466,12 @@ public class ModBlocks {
 	public static RegisteredBlock MMMM_CHECKPOINT = new GenericBlock("mmmm_checkpoint", SpecificCheckpointBlock::new, SoundType.STONE, 1.0f,1.0f).reg();
 	public static RegisteredBlock MMMM_NEXTLEVEL = new GenericBlock("mmmm_nextlevel", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
 	
-	// VANILLA MINIBLOCKS //
-	//public static RegisteredBlock aboba228666 = new GenericBlock("aboba228666", PrismarineLampBlock::new, SoundType.STONE, 1.0f,1.0f).reg();
+	//rooms
+	public static RegisteredBlock CERAMIC_TILES = new GenericBlock("ceramic_tiles", Block::new, SoundType.STONE, 2.0f,1.0f).reg();
+	public static RegisteredBlock CERAMIC_TILES_MINIBLOCKS = new GenericBlock("ceramic_tiles_miniblocks", p -> new MiniBlocksBlock(p, CERAMIC_TILES.block)).copyOf(CERAMIC_TILES.block).reg();
+	public static RegisteredBlock POOLROOMS_WINDOW = new GenericBlock("poolrooms_window", ThePoolroomsWindow.Block::new, SoundType.STONE, -1.0f,32000.0f).light(15).noOcclusion().reg();
 
+	// VANILLA MINIBLOCKS //
 	public static RegisteredBlock DIRT_MINIBLOCKS = new GenericBlock("dirt_miniblocks", p -> new MiniBlocksBlock(p, Blocks.DIRT)).copyOf(Blocks.DIRT).reg();
 	public static RegisteredBlock STONE_MINIBLOCKS = new GenericBlock("stone_miniblocks", p -> new MiniBlocksBlock(p, Blocks.STONE)).copyOf(Blocks.STONE).reg();
 	public static RegisteredBlock COBBLESTONE_MINIBLOCKS = new GenericBlock("cobblestone_miniblocks", p -> new MiniBlocksBlock(p, Blocks.COBBLESTONE)).copyOf(Blocks.COBBLESTONE).reg();

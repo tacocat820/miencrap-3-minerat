@@ -17,6 +17,7 @@ import gro.weirdshit.miencrap3minerat.block.classes.TheLiquidMatrix;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMatrixBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMicrowaveBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.ThePlateBlock;
+import gro.weirdshit.miencrap3minerat.block.classes.ThePoolroomsWindow;
 import gro.weirdshit.miencrap3minerat.block.classes.TheWaveBlock;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.world.level.block.Block;
@@ -60,14 +61,30 @@ public class ModBlockEntities {
   public static final BlockEntityType<SpecificPipeBombBlock.BlockEnt> PIPE_BOMB_ENTITY_TYPE =
   register("pipe_bomb", SpecificPipeBombBlock.BlockEnt::new, ModBlocks.PIPE_BOMB.block);
 
-  
-  public static final BlockEntityType<SpecificXpGlassBlockEntity> XP_GLASS_ENTITY_TYPE = register("xp_glass", SpecificXpGlassBlockEntity::new, ModBlocks.XP_GLASS.block);
-  public static final BlockEntityType<TheConnectedXpGlassBlock.BlockEntity> CONNECTED_XP_GLASS_ENTITY_TYPE = register("connected_xp_glass", TheConnectedXpGlassBlock.BlockEntity::new, ModBlocks.CONNECTED_XP_GLASS.block);
-  public static final BlockEntityType<TheMatrixBlock.BlockEntity> MATRIX_ENTITY_TYPE = register("matrix_block", TheMatrixBlock.BlockEntity::new, ModBlocks.MATRIX_BLOCK.block);
-  public static final BlockEntityType<TheWaveBlock.BlockEntity> WAVE_BLOCK_ENTITY_TYPE = register("wave_block", TheWaveBlock.BlockEntity::new, ModBlocks.WAVE_BLOCK.block);
-  public static final BlockEntityType<TheLiquidMatrix.BlockEntity> LIQUID_MATRIX_BLOCK_ENTITY_TYPE = register("liquid_matrix", TheLiquidMatrix.BlockEntity::new, ModBlocks.LIQUID_MATRIX.block);
-  public static final BlockEntityType<TheLavaWaveBlock.BlockEntity> LAVA_WAVE_BLOCK_ENTITY_TYPE = register("lava_wave_block", TheLavaWaveBlock.BlockEntity::new, ModBlocks.LAVA_WAVES.block);
-  public static final BlockEntityType<TheBackroomsPortalBlock.BlockEntity> BACKROOMS_PORTAL_ENTITY_TYPE = register("backrooms_portal", TheBackroomsPortalBlock.BlockEntity::new, ModBlocks.BACKROOMS_PORTAL.block);
+
+  public static final BlockEntityType<SpecificXpGlassBlockEntity> XP_GLASS_ENTITY_TYPE =
+  register("xp_glass", SpecificXpGlassBlockEntity::new, ModBlocks.XP_GLASS.block);
+
+  public static final BlockEntityType<TheConnectedXpGlassBlock.BlockEntity> CONNECTED_XP_GLASS_ENTITY_TYPE =
+  register("connected_xp_glass", TheConnectedXpGlassBlock.BlockEntity::new, ModBlocks.CONNECTED_XP_GLASS.block);
+
+  public static final BlockEntityType<TheMatrixBlock.BlockEntity> MATRIX_ENTITY_TYPE =
+  register("matrix_block", TheMatrixBlock.BlockEntity::new, ModBlocks.MATRIX_BLOCK.block);
+
+  public static final BlockEntityType<TheWaveBlock.BlockEntity> WAVE_BLOCK_ENTITY_TYPE =
+  register("wave_block", TheWaveBlock.BlockEntity::new, ModBlocks.WAVE_BLOCK.block);
+
+  public static final BlockEntityType<TheLiquidMatrix.BlockEntity> LIQUID_MATRIX_BLOCK_ENTITY_TYPE =
+  register("liquid_matrix", TheLiquidMatrix.BlockEntity::new, ModBlocks.LIQUID_MATRIX.block);
+
+  public static final BlockEntityType<TheLavaWaveBlock.BlockEntity> LAVA_WAVE_BLOCK_ENTITY_TYPE =
+  register("lava_wave_block", TheLavaWaveBlock.BlockEntity::new, ModBlocks.LAVA_WAVES.block);
+
+  public static final BlockEntityType<TheBackroomsPortalBlock.BlockEntity> BACKROOMS_PORTAL_ENTITY_TYPE =
+  register("backrooms_portal", TheBackroomsPortalBlock.BlockEntity::new, ModBlocks.BACKROOMS_PORTAL.block);
+
+  public static final BlockEntityType<ThePoolroomsWindow.BlockEntity> POOLROOMS_WINDOW_ENTITY_TYPE =
+  register("poolrooms_window", ThePoolroomsWindow.BlockEntity::new, ModBlocks.POOLROOMS_WINDOW.block);
 
   private static <T extends BlockEntity> BlockEntityType<T> register(
     String name,
