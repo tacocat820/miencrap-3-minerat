@@ -458,9 +458,9 @@ public class ModBlocks {
 	public static RegisteredBlock HEAVEN_GOODBYE = new GenericBlock("heaven_goodbye", SpecificHeavenGoodbyeBlock::new, SoundType.STONE, -1.0f,9999999.0f).reg();
 	public static RegisteredBlock MS = new GenericBlock("ms", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
 	public static RegisteredBlock MS_MINIBLOCKS = new GenericBlock("ms_miniblocks", p -> new MiniBlocksBlock(p, MS.block)).copyOf(MS.block).reg();
-	public static RegisteredBlock METAL_PIPE = new GenericBlock("metal_pipe", SpecificMetalPipeBlock::new, SoundType.STONE, 1.0f,1.0f).reg();
+	public static RegisteredBlock METAL_PIPE = new GenericBlock("metal_pipe", SpecificMetalPipeBlock::new, SoundType.STONE, 1.0f,1.0f).tool(WithTool.PICKAXE).reg();
 	public static RegisteredBlock METAL_PIPE_MINIBLOCKS = new GenericBlock("metal_pipe_miniblocks", p -> new MiniBlocksBlock(p, METAL_PIPE.block)).copyOf(METAL_PIPE.block).reg();
-	public static RegisteredBlock LUMBER = new GenericBlock("lumber", Block::new, SoundType.STONE, 1.0f,1.0f).reg();
+	public static RegisteredBlock LUMBER = new GenericBlock("lumber", Block::new, SoundType.STONE, 1.0f,1.0f).tool(WithTool.AXE).reg();
 	public static RegisteredBlock LUMBER_MINIBLOCKS = new GenericBlock("lumber_miniblocks", p -> new MiniBlocksBlock(p, LUMBER.block)).copyOf(LUMBER.block).reg();
 	
 	// mmmm stuff

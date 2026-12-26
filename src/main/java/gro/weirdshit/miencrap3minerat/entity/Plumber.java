@@ -50,7 +50,7 @@ public class Plumber extends PathfinderMob implements Merchant {
 		merchantOffers.add(new MerchantOffer(new ItemCost(ModBlocks.PIPE_BOMB.item, 1), new ItemStack(ModBlocks.LUMBER.item, 64), 99999, 10, 1.0f));
 		
 		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.MONITORING.item, 64), new ItemStack(ModItems.RICKROLL_CHECKER.item), 99999, 10, 1.0f));
-		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.PURPLE_BANANA.item, 5), new ItemStack(ModItems.MONITORING.item), 99999, 10, 1.0f));
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.PURPLE_BANANA.item, 5), new ItemStack(ModItems.TRICK.item), 99999, 10, 1.0f));
 
 		return merchantOffers;
 	}
