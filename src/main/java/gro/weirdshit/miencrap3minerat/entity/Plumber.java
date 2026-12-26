@@ -5,6 +5,7 @@ import java.util.OptionalInt;
 import org.jetbrains.annotations.Nullable;
 
 import gro.weirdshit.miencrap3minerat.ModSounds;
+import gro.weirdshit.miencrap3minerat.block.ModBlocks;
 import gro.weirdshit.miencrap3minerat.item.ModItems;
 import gro.weirdshit.miencrap3minerat.menu.classes.PlumberMenu;
 import gro.weirdshit.miencrap3minerat.net.classes.PlumberOffersPayload;
@@ -43,10 +44,13 @@ public class Plumber extends PathfinderMob implements Merchant {
 
 	public static MerchantOffers generateOffers() {
 		MerchantOffers merchantOffers = new MerchantOffers();
-		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.RAM.item, 10), new ItemStack(ModItems.METH.item, 12), 99999, 10, 1.0f));
-		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.FRENCH.item, 1), new ItemStack(ModItems.WRENCH.item), 99999, 10, 1.0f));
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.WRENCH.item), new ItemStack(ModItems.PLOMBIR.item, 12), 99999, 10, 1.0f));
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.BLUE_TAPE.item, 32), new ItemStack(ModItems.PLUNGER.item), 99999, 10, 1.0f));
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModBlocks.METAL_PIPE.item, 12), new ItemStack(ModBlocks.LUMBER.item, 64), 99999, 10, 1.0f));
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModBlocks.PIPE_BOMB.item, 1), new ItemStack(ModBlocks.LUMBER.item, 64), 99999, 10, 1.0f));
 		
 		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.MONITORING.item, 64), new ItemStack(ModItems.RICKROLL_CHECKER.item), 99999, 10, 1.0f));
+		merchantOffers.add(new MerchantOffer(new ItemCost(ModItems.PURPLE_BANANA.item, 5), new ItemStack(ModItems.MONITORING.item), 99999, 10, 1.0f));
 
 		return merchantOffers;
 	}
