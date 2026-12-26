@@ -7,7 +7,7 @@
 	},
 	"elements": [
 		{
-			"from": [0, 0, 15],
+			"from": [0, 0, 0],
 			"to": [16, 16, 15],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -1]},
 			"faces": {
@@ -21,7 +21,7 @@
 	],
 	"display": {
 		"gui": {
-			"rotation": [180, -4, -21]
+			"rotation": [180, 0, 0]
 		}
 	}
 }
