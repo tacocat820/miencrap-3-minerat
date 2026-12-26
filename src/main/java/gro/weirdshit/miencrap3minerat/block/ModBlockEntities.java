@@ -16,6 +16,7 @@ import gro.weirdshit.miencrap3minerat.block.classes.TheLavaWaveBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheLiquidMatrix;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMatrixBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMicrowaveBlock;
+import gro.weirdshit.miencrap3minerat.block.classes.TheNotSky;
 import gro.weirdshit.miencrap3minerat.block.classes.ThePlateBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.ThePoolroomsWindow;
 import gro.weirdshit.miencrap3minerat.block.classes.TheWaveBlock;
@@ -85,6 +86,10 @@ public class ModBlockEntities {
 
   public static final BlockEntityType<ThePoolroomsWindow.BlockEntity> POOLROOMS_WINDOW_ENTITY_TYPE =
   register("poolrooms_window", ThePoolroomsWindow.BlockEntity::new, ModBlocks.POOLROOMS_WINDOW.block);
+
+  public static final BlockEntityType<TheNotSky.BlockEntity> NOT_SKY_ENTITY_TYPE =
+  register("not_sky", TheNotSky.BlockEntity::new, ModBlocks.NOT_SKY.block);
+  
 
   private static <T extends BlockEntity> BlockEntityType<T> register(
     String name,

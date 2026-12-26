@@ -21,6 +21,47 @@ in vec3 Norm;
 
 out vec4 fragColor;
 
+//
+vec3 skyColorA = vec3(0.522,0.779,0.912);
+vec3 skyColorB = vec3(0.311,0.544,1.000);
+
+vec4 color_choice(bool b, vec4 col0, vec4 col1) {
+    if (b) {
+        return col1;
+    } else {
+        return col0;
+    }
+}
+vec4 blackwhite(bool b) {
+    if (b) {
+        return vec4(1.0, 1.0, 1.0, 1.0);
+    }
+    return vec4(0.0, 0.0, 0.0, 1.0);
+}
+
+
+vec2 randompos(vec2 p) {
+    p = vec2(dot(p, vec2(427.1, 211.7)),dot(p, vec2(239.5, 993.3)));
+    return -1.0 + 2.0 * fract(sin(p) * 437538.54534123);
+}
+vec2 qunticcurve(vec2 t) {
+    return t * t * t * (t * (t * 6 - 15) + 10);
+}
+float perlin(vec2 pos) {
+    vec2 flr = floor(pos); //floor
+    vec2 f = fract(pos);
+
+    vec2 u = qunticcurve(f);
+
+    float a = dot(randompos(flr), f);
+    float b = dot(randompos(flr + vec2(1.0, 0.0)), f - vec2(1.0, 0.0));
+    float c = dot(randompos(flr + vec2(0.0, 1.0)), f - vec2(0.0, 1.0));
+    float d = dot(randompos(flr + vec2(1.0, 1.0)), f - vec2(1.0, 1.0));
+
+    return mix(  mix(a, b, u.x), mix(c, d, u.x), u.y  );
+}
+
+
 void main() {
 
     // float GameTime = vertexColor.r;
@@ -89,36 +130,59 @@ void main() {
             discard;
         }
     }
-    else if (m3mType == 999) { //IDK 1
-        float t0 = (vertexColor.r*5*3.145*2 + Pos.x+Pos.z);
-        float t1 = (vertexColor.r*5*3.145*2 + Pos.y+Pos.z);
-        float t2 = (vertexColor.r*5*3.145*2 + Pos.x+Pos.y);
-        float r = sin(t0) + cos((t0)*5);
-        float g = sin(t1) + cos((t1)*2.5);
-        float b = sin(t2*2.5) + cos((t2)*5);
-        color = vec4(
-            vec3(0.9,0.5,0.2) * vec3(
-                r, g, b
-                ),
-            0.85
-        );
-    }
     else if (m3mType == 7) { // poolrooms sky
         float dist = sqrt(Pos.x*Pos.x + Pos.y*Pos.y + Pos.z*Pos.z);
-        float P = Pos.y / dist * 20;
-        color = vec4(abs(sin(P)), 0, 0, 1.0);
-    }
-    else if (m3mType == 255) { // IDK 2
-        float t0 = Pos.z + Pos.y - vertexColor.r * 3.145*2 + 0.3;
-        float t1 = Pos.x - Pos.y + vertexColor.r * 3.145*2 - 0.2;
-        float t2 = - Pos.x + Pos.z + vertexColor.r * 3.145*2 - 0.2;
+        float Y = (Pos.y) / dist;
+        float X = (Pos.z+Pos.x)/2 / dist;
+
         color = vec4(
-            vec3(
-                abs( sin(t0) ), abs( sin(t1) ) ,abs( sin(t2) )
-                ),
-            0.85
+            mix(skyColorA, skyColorB, Y) + vec3(perlin(vec2(X*9, Y*9))+1.02) * clamp(Y, 0.0, 1.0),
+            1.0
         );
+        
+        // color = vec4(mix(
+        //     mix(skyColorA, skyColorB, Y),
+        //     vec3(perlin(vec2(X*20, Y*20))),
+        //     clamp(Y, 0.0, 1.0)
+        // ), 1.0);
     }
+    else if (m3mType == 8) { // not_sky
+        float dist = sqrt(Pos.x*Pos.x + Pos.y*Pos.y + Pos.z*Pos.z) / 40;
+
+        float x = (Pos.x + Pos.z) / dist * 0.25;
+        float y = Pos.y / dist * 0.25;
+        float h = mod(cos(x*sin(y)), sin(x*cos(y))) - 1/2*(sin(250*x)+sin(250*y));
+
+        color = vec4(vec3(h), 1.0);
+    }
+
+
+
+    // else if (false) { // IDK 2
+    //     float t0 = Pos.z + Pos.y - vertexColor.r * 3.145*2 + 0.3;
+    //     float t1 = Pos.x - Pos.y + vertexColor.r * 3.145*2 - 0.2;
+    //     float t2 = - Pos.x + Pos.z + vertexColor.r * 3.145*2 - 0.2;
+    //     color = vec4(
+    //         vec3(
+    //             abs( sin(t0) ), abs( sin(t1) ) ,abs( sin(t2) )
+    //             ),
+    //         0.85
+    //     );
+    // }
+    // else if (false) { //IDK 1
+    //     float t0 = (vertexColor.r*5*3.145*2 + Pos.x+Pos.z);
+    //     float t1 = (vertexColor.r*5*3.145*2 + Pos.y+Pos.z);
+    //     float t2 = (vertexColor.r*5*3.145*2 + Pos.x+Pos.y);
+    //     float r = sin(t0) + cos((t0)*5);
+    //     float g = sin(t1) + cos((t1)*2.5);
+    //     float b = sin(t2*2.5) + cos((t2)*5);
+    //     color = vec4(
+    //         vec3(0.9,0.5,0.2) * vec3(
+    //             r, g, b
+    //             ),
+    //         0.85
+    //     );
+    // }
     else {
         discard;
     }

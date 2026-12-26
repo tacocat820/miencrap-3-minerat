@@ -55,6 +55,7 @@ import gro.weirdshit.miencrap3minerat.block.classes.TheLavaWaveBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheLiquidMatrix;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMatrixBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.TheMicrowaveBlock;
+import gro.weirdshit.miencrap3minerat.block.classes.TheNotSky;
 import gro.weirdshit.miencrap3minerat.block.classes.ThePlateBlock;
 import gro.weirdshit.miencrap3minerat.block.classes.ThePoolroomsWindow;
 import gro.weirdshit.miencrap3minerat.block.classes.TheTapePlayerBlock;
@@ -473,6 +474,7 @@ public class ModBlocks {
 	public static RegisteredBlock CERAMIC_TILES = new GenericBlock("ceramic_tiles", Block::new, SoundType.STONE, 2.0f,1.0f).reg();
 	public static RegisteredBlock CERAMIC_TILES_MINIBLOCKS = new GenericBlock("ceramic_tiles_miniblocks", p -> new MiniBlocksBlock(p, CERAMIC_TILES.block)).copyOf(CERAMIC_TILES.block).reg();
 	public static RegisteredBlock POOLROOMS_WINDOW = new GenericBlock("poolrooms_window", ThePoolroomsWindow.Block::new, SoundType.STONE, -1.0f,32000.0f).light(15).noOcclusion().reg();
+	public static RegisteredBlock NOT_SKY = new GenericBlock("not_sky", TheNotSky.Block::new, SoundType.STONE, -1.0f,32000.0f).reg();
 
 	// VANILLA MINIBLOCKS //
 	public static RegisteredBlock DIRT_MINIBLOCKS = new GenericBlock("dirt_miniblocks", p -> new MiniBlocksBlock(p, Blocks.DIRT)).copyOf(Blocks.DIRT).reg();
